@@ -22,7 +22,7 @@ A fast, single-file intermittent fasting calculator (16:8 / 18:6 / 20:4 / OMAD) 
    git add .
    git commit -m "Intermittent fasting calculator"
    git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/if-calculator.git
+   git remote add origin https://github.com/themoneyhunterJ/if-calculator.git
    git push -u origin main
    ```
 
@@ -30,7 +30,7 @@ A fast, single-file intermittent fasting calculator (16:8 / 18:6 / 20:4 / OMAD) 
 
 4. **Wait ~1 minute.** Your site goes live at:
    ```
-   https://YOUR_USERNAME.github.io/if-calculator/
+   https://themoneyhunterj.github.io/if-calculator/
    ```
 
 5. **Update the URLs:** In `index.html`, replace `YOUR_USERNAME` in the `<link rel="canonical">` and the two schema blocks with your GitHub username (helps SEO + correct indexing).

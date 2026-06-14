@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR_USERNAME.github.io/if-calculator/sitemap.xml
+Sitemap: https://themoneyhunterj.github.io/if-calculator/sitemap.xml
