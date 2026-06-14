@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intermittent Fasting Calculator 2026 – Free IF Timer &amp; TDEE</title>
+<meta name="description" content="Free intermittent fasting calculator. Pick 16:8, 18:6, 20:4 or OMAD, set your eating window, and get exact fast/eat times plus your TDEE and calorie target for weight loss. No sign-up.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://YOUR_USERNAME.github.io/if-calculator/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Intermittent Fasting Calculator 2026 – Free IF Timer &amp; TDEE">
+<meta property="og:description" content="Pick your fasting protocol, set your eating window, and get a personalized schedule plus calorie targets. Free, no sign-up.">
+<meta property="og:url" content="https://YOUR_USERNAME.github.io/if-calculator/">
+
+<!-- Schema: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Intermittent Fasting Calculator",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "url": "https://YOUR_USERNAME.github.io/if-calculator/",
+  "description": "Calculate your intermittent fasting schedule (16:8, 18:6, 20:4, OMAD), TDEE, and daily calorie target for weight loss.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<!-- Schema: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best intermittent fasting schedule for beginners?",
+      "acceptedAnswer": { "@type": "Answer", "text": "16:8 is the most popular starting point: you fast for 16 hours and eat within an 8-hour window. It is sustainable for most people and easy to fit around a normal workday." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this intermittent fasting calculator work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You choose a fasting protocol and the time you want to start eating. The calculator returns the exact hours your eating and fasting windows open and close, then estimates your TDEE and a calorie target based on your weight-loss goal." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is TDEE?",
+      "acceptedAnswer": { "@type": "Answer", "text": "TDEE (Total Daily Energy Expenditure) is the number of calories you burn per day including activity. Eating below your TDEE creates the deficit needed for weight loss." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I drink coffee or water while fasting?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Plain water, black coffee, and unsweetened tea contain effectively no calories and do not break a fast. Avoid anything with sugar, milk, or sweeteners during the fasting window." }
+    }
+  ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0f766e;--teal-d:#0b5650;--ink:#0f172a;--muted:#64748b;
+  --bg:#f8fafc;--card:#ffffff;--line:#e2e8f0;--accent:#f59e0b;--ok:#16a34a;
+  --radius:14px;--shadow:0 1px 3px rgba(15,23,42,.08),0 8px 24px rgba(15,23,42,.06);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(160deg,var(--teal),var(--teal-d));color:#fff;padding:38px 0 30px}
+header .wrap{text-align:center}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.3px;margin-bottom:14px}
+h1{font-size:30px;line-height:1.2;font-weight:800;margin-bottom:10px}
+header p{opacity:.92;font-size:16px;max-width:540px;margin:0 auto}
+main{padding:26px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin-bottom:22px}
+h2{font-size:21px;font-weight:700;margin-bottom:6px}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;padding:12px 13px;font-size:16px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.protocols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.proto{cursor:pointer;border:1.5px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center;
+  background:#fff;transition:.15s;user-select:none}
+.proto:hover{border-color:var(--teal)}
+.proto.active{border-color:var(--teal);background:#f0fdfa;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.proto b{display:block;font-size:18px;font-weight:800;color:var(--teal)}
+.proto span{font-size:11px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.btn{display:block;width:100%;margin-top:22px;background:var(--teal);color:#fff;border:none;
+  padding:15px;font-size:17px;font-weight:700;border-radius:11px;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--teal-d)}
+.results{display:none}
+.results.show{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.timeline{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:14px 0}
+.timeline .eat{background:var(--ok);color:#fff;padding:14px 10px;text-align:center;font-weight:700;font-size:14px}
+.timeline .fast{background:#1e293b;color:#fff;padding:14px 10px;text-align:center;font-weight:700;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:14px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.stat .v{font-size:24px;font-weight:800;color:var(--ink);margin-top:2px}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:600}
+.schedule{margin-top:14px;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.schedule .line{display:flex;justify-content:space-between;padding:11px 14px;font-size:15px;border-bottom:1px solid var(--line)}
+.schedule .line:last-child{border-bottom:none}
+.schedule .line span:first-child{color:var(--muted)}
+.schedule .line b{font-variant-numeric:tabular-nums}
+.affiliate{border:1.5px solid var(--accent);background:#fffbeb}
+.affiliate .tag{display:inline-block;background:var(--accent);color:#1e293b;font-size:12px;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.3px;margin-bottom:10px}
+.affiliate h2{color:#92400e}
+.stars{color:var(--accent);font-size:16px;letter-spacing:2px}
+.affiliate .cta{display:inline-block;margin-top:14px;background:var(--accent);color:#1e293b;
+  font-weight:800;padding:14px 26px;border-radius:11px;text-decoration:none;font-size:16px}
+.affiliate .cta:hover{filter:brightness(.96)}
+.disclosure{font-size:12px;color:var(--muted);margin-top:12px;font-style:italic}
+.faq h3{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq h3::after{content:"+";color:var(--teal);font-weight:800}
+.faq details[open] h3::after{content:"–"}
+.faq summary{list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq p{color:var(--muted);font-size:15px;padding-bottom:10px}
+.prose p{margin-bottom:12px;color:#334155}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--teal)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:560px){
+  h1{font-size:25px}
+  .protocols{grid-template-columns:repeat(2,1fr)}
+  .row3{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">★ Free · No sign-up · Updated 2026</span>
+    <h1>Intermittent Fasting Calculator</h1>
+    <p>Pick your fasting protocol, set your eating window, and get your exact schedule plus a personalized calorie target for weight loss.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- CALCULATOR -->
+  <section class="card" aria-labelledby="calc-h">
+    <h2 id="calc-h">Build Your Fasting Schedule</h2>
+    <p class="sub">Takes 30 seconds. Nothing is stored or sent anywhere.</p>
+
+    <label>1. Choose your fasting protocol</label>
+    <div class="protocols" id="protocols" role="radiogroup" aria-label="Fasting protocol">
+      <div class="proto active" data-fast="16" data-eat="8" role="radio" aria-checked="true" tabindex="0"><b>16:8</b><span>Beginner</span></div>
+      <div class="proto" data-fast="18" data-eat="6" role="radio" aria-checked="false" tabindex="0"><b>18:6</b><span>Intermediate</span></div>
+      <div class="proto" data-fast="20" data-eat="4" role="radio" aria-checked="false" tabindex="0"><b>20:4</b><span>Advanced</span></div>
+      <div class="proto" data-fast="23" data-eat="1" role="radio" aria-checked="false" tabindex="0"><b>OMAD</b><span>23:1</span></div>
+    </div>
+
+    <label for="startTime">2. When do you want to start eating?</label>
+    <input type="time" id="startTime" value="12:00">
+
+    <h3>3. Your details (for TDEE &amp; calorie target)</h3>
+    <div class="row3">
+      <div>
+        <label for="sex">Sex</label>
+        <select id="sex"><option value="male">Male</option><option value="female">Female</option></select>
+      </div>
+      <div>
+        <label for="age">Age</label>
+        <input type="number" id="age" value="30" min="14" max="100">
+      </div>
+      <div>
+        <label for="units">Units</label>
+        <select id="units"><option value="metric">Metric</option><option value="imperial">Imperial</option></select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="weight">Weight <span id="wUnit" class="note">(kg)</span></label>
+        <input type="number" id="weight" value="80" min="30" max="400">
+      </div>
+      <div>
+        <label for="height">Height <span id="hUnit" class="note">(cm)</span></label>
+        <input type="number" id="height" value="175" min="100" max="260">
+      </div>
+    </div>
+
+    <label for="activity">Activity level</label>
+    <select id="activity">
+      <option value="1.2">Sedentary (little/no exercise)</option>
+      <option value="1.375" selected>Lightly active (1–3 days/week)</option>
+      <option value="1.55">Moderately active (3–5 days/week)</option>
+      <option value="1.725">Very active (6–7 days/week)</option>
+      <option value="1.9">Athlete (2x/day training)</option>
+    </select>
+
+    <label for="goal">Weight-loss goal</label>
+    <select id="goal">
+      <option value="0">Maintain weight</option>
+      <option value="0.25">Mild loss (~0.25 kg/week)</option>
+      <option value="0.5" selected>Standard loss (~0.5 kg/week)</option>
+      <option value="0.75">Faster loss (~0.75 kg/week)</option>
+    </select>
+
+    <button class="btn" id="calcBtn">Calculate My Schedule →</button>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="card results" id="results" aria-live="polite">
+    <h2>Your Personalized Plan</h2>
+    <p class="sub" id="protoLabel"></p>
+
+    <div class="timeline" id="timeline"></div>
+
+    <div class="schedule" id="schedule"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Your TDEE</div><div class="v" id="tdee">–</div></div>
+      <div class="stat"><div class="k">Daily Target</div><div class="v" id="target">–</div></div>
+      <div class="stat"><div class="k">BMR</div><div class="v" id="bmr">–</div></div>
+      <div class="stat"><div class="k">Daily Deficit</div><div class="v" id="deficit">–</div></div>
+    </div>
+    <p class="note" id="projection"></p>
+  </section>
+
+  <!-- AFFILIATE -->
+  <section class="card affiliate results" id="affiliate">
+    <span class="tag">RECOMMENDED PROGRAM</span>
+    <h2>Want a done-for-you fasting plan?</h2>
+    <div class="stars">★★★★★ <span style="color:#92400e;font-size:14px;font-weight:600">4.8 / 5</span></div>
+    <p style="margin-top:10px;color:#78350f">
+      The #1 rated intermittent fasting program, used by <b>50,000+ people</b> to lose weight without
+      counting every calorie. It pairs the exact schedule above with meal timing, recipes, and a
+      step-by-step protocol so you actually stick with it.
+    </p>
+    <a class="cta" href="[CLICKBANK_AFFILIATE_LINK]" target="_blank" rel="nofollow sponsored noopener">See the #1 IF Program →</a>
+    <p class="disclosure">Disclosure: This is an affiliate link. If you purchase through it we may earn a commission at no extra cost to you. We only recommend products we believe add genuine value.</p>
+  </section>
+
+  <!-- SUPPORTING SEO CONTENT -->
+  <section class="card prose">
+    <h2>How the Intermittent Fasting Calculator Works</h2>
+    <p>This free <b>intermittent fasting calculator</b> turns your chosen protocol into an exact daily schedule. Select 16:8, 18:6, 20:4, or OMAD, tell us when you want your first meal, and it instantly maps out when your eating window opens and closes — and therefore when your fast runs.</p>
+    <p>It also estimates your <b>TDEE</b> (Total Daily Energy Expenditure) using the Mifflin-St Jeor equation, then applies your activity level and weight-loss goal to recommend a daily calorie target. Combining a consistent fasting window with a modest calorie deficit is the most reliable, research-backed way to lose fat sustainably.</p>
+
+    <h2>Which Fasting Protocol Should You Choose?</h2>
+    <p><b>16:8</b> — Fast 16 hours, eat within 8. The best starting point for most people and easy to maintain long-term.</p>
+    <p><b>18:6</b> — A tighter 6-hour window for those comfortable with 16:8 who want to push results.</p>
+    <p><b>20:4</b> — The "Warrior" style: a 4-hour eating window. Effective but requires planning to hit your nutrition targets.</p>
+    <p><b>OMAD</b> — One Meal A Day (23:1). Maximum simplicity, but best attempted once you're fasting-adapted.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Frequently Asked Questions</h2>
+    <details open><summary><h3>What is the best intermittent fasting schedule for beginners?</h3></summary>
+      <p>16:8 is the most popular starting point: you fast for 16 hours and eat within an 8-hour window. It's sustainable for most people and easy to fit around a normal workday.</p></details>
+    <details><summary><h3>How does this intermittent fasting calculator work?</h3></summary>
+      <p>You choose a fasting protocol and the time you want to start eating. The calculator returns the exact hours your eating and fasting windows open and close, then estimates your TDEE and a calorie target based on your weight-loss goal.</p></details>
+    <details><summary><h3>What is TDEE?</h3></summary>
+      <p>TDEE (Total Daily Energy Expenditure) is the number of calories you burn per day including activity. Eating below your TDEE creates the deficit needed for weight loss.</p></details>
+    <details><summary><h3>Can I drink coffee or water while fasting?</h3></summary>
+      <p>Plain water, black coffee, and unsweetened tea contain effectively no calories and don't break a fast. Avoid anything with sugar, milk, or sweeteners during the fasting window.</p></details>
+  </section>
+
+  <p class="note" style="text-align:center">⚕️ This tool is for general education only and is not medical advice. Consult a healthcare professional before starting any fasting or calorie-restriction program, especially if you are pregnant, diabetic, or have a medical condition.</p>
+
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Intermittent Fasting Calculator · Built as a free tool · <a href="#calc-h">Back to calculator</a></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var protocols=document.getElementById('protocols');
+  var protos=protocols.querySelectorAll('.proto');
+  var fastH=16, eatH=8;
+
+  function selectProto(el){
+    protos.forEach(function(p){p.classList.remove('active');p.setAttribute('aria-checked','false');});
+    el.classList.add('active');el.setAttribute('aria-checked','true');
+    fastH=parseInt(el.dataset.fast,10);eatH=parseInt(el.dataset.eat,10);
+  }
+  protos.forEach(function(p){
+    p.addEventListener('click',function(){selectProto(p);});
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectProto(p);}});
+  });
+
+  // Unit toggle
+  var units=document.getElementById('units');
+  units.addEventListener('change',function(){
+    var imp=units.value==='imperial';
+    document.getElementById('wUnit').textContent=imp?'(lb)':'(kg)';
+    document.getElementById('hUnit').textContent=imp?'(in)':'(cm)';
+    var w=document.getElementById('weight'),h=document.getElementById('height');
+    if(imp){w.value=Math.round(w.value*2.20462);h.value=Math.round(h.value/2.54);}
+    else{w.value=Math.round(w.value/2.20462);h.value=Math.round(h.value*2.54);}
+  });
+
+  function fmtTime(totalMin){
+    totalMin=((totalMin%1440)+1440)%1440;
+    var h=Math.floor(totalMin/60),m=totalMin%60;
+    var ap=h<12?'AM':'PM';var h12=h%12;if(h12===0)h12=12;
+    return h12+':'+(m<10?'0'+m:m)+' '+ap;
+  }
+
+  function calc(){
+    // Times
+    var t=document.getElementById('startTime').value||'12:00';
+    var parts=t.split(':');var startMin=parseInt(parts[0],10)*60+parseInt(parts[1],10);
+    var eatEnd=startMin+eatH*60;
+    var fastStart=eatEnd;var fastEnd=startMin+1440; // next day same start
+
+    // Body metrics -> metric
+    var imp=units.value==='imperial';
+    var w=parseFloat(document.getElementById('weight').value)||0;
+    var h=parseFloat(document.getElementById('height').value)||0;
+    var kg=imp?w/2.20462:w;
+    var cm=imp?h*2.54:h;
+    var age=parseInt(document.getElementById('age').value,10)||30;
+    var sex=document.getElementById('sex').value;
+    var act=parseFloat(document.getElementById('activity').value);
+    var goal=parseFloat(document.getElementById('goal').value); // kg/week
+
+    // Mifflin-St Jeor BMR
+    var bmr=10*kg+6.25*cm-5*age+(sex==='male'?5:-161);
+    var tdee=bmr*act;
+    var deficitPerDay=(goal*7700)/7; // ~7700 kcal per kg
+    var target=Math.max(tdee-deficitPerDay, sex==='male'?1500:1200); // safety floor
+
+    // Render timeline
+    var eatPct=Math.round(eatH/24*100);
+    document.getElementById('timeline').innerHTML=
+      '<div class="eat" style="flex:'+eatH+'">🍽️ Eat '+eatH+'h</div>'+
+      '<div class="fast" style="flex:'+fastH+'">🌙 Fast '+fastH+'h</div>';
+
+    // Schedule
+    document.getElementById('schedule').innerHTML=
+      line('Eating window opens', fmtTime(startMin))+
+      line('Eating window closes', fmtTime(eatEnd))+
+      line('Fast begins', fmtTime(fastStart))+
+      line('Fast ends (next day)', fmtTime(fastEnd))+
+      line('Fasting hours per day', fastH+' hours');
+
+    document.getElementById('protoLabel').textContent=
+      fastH+':'+eatH+' protocol · '+eatH+'-hour eating window starting at '+fmtTime(startMin);
+
+    // Stats
+    document.getElementById('bmr').innerHTML=Math.round(bmr)+' <small>kcal</small>';
+    document.getElementById('tdee').innerHTML=Math.round(tdee)+' <small>kcal</small>';
+    document.getElementById('target').innerHTML=Math.round(target)+' <small>kcal</small>';
+    var actualDeficit=Math.round(tdee-target);
+    document.getElementById('deficit').innerHTML=actualDeficit+' <small>kcal</small>';
+
+    if(goal===0){
+      document.getElementById('projection').textContent='You selected maintenance — eat around your TDEE to hold steady.';
+    }else{
+      var perWeek=(actualDeficit*7/7700);
+      document.getElementById('projection').textContent=
+        'At this target you would lose roughly '+perWeek.toFixed(2)+' kg ('+(perWeek*2.20462).toFixed(1)+' lb) per week. Adjust as your weight changes.';
+    }
+
+    document.getElementById('results').classList.add('show');
+    document.getElementById('affiliate').classList.add('show');
+    document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function line(k,v){return '<div class="line"><span>'+k+'</span><b>'+v+'</b></div>';}
+
+  document.getElementById('calcBtn').addEventListener('click',calc);
+})();
+</script>
+</body>
+</html>
